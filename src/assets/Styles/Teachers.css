@@ -1,0 +1,377 @@
+/* Teachers Page General Styles */
+.teachers-page, .add-teacher-container, .teacher-profile-container {
+  background-color: #fff;
+  height: 100%;
+  border: 1px solid #fff;
+  border-radius: 8px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #1a5f7a;
+}
+
+.page-header h1 {
+  font-size: 30px;
+  font-weight: 600;
+  color: #1a5f7a;
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.import-btn, .add-btn {
+  padding: 10px 16px;
+  border-radius: 20px;
+  border: 1px solid #d0d5dd;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  background-color: #fff;
+  color: #344054;
+}
+
+.import-btn:hover{
+  background-color: #1a5f7a;
+  color: #eaecf0;
+}
+.add-btn:hover{
+  background-color: #fff;
+  color: #1a5f7a;
+}
+.add-btn {
+  background-color:#1a5f7a;
+  color: #fff;
+  border-color:none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-controls {
+  padding: 1.5rem 2rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.search-container {
+  position: relative;
+  flex-grow: 1;
+  max-width: 320px;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #667085;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 10px 16px 10px 40px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font-size: 14px;
+  box-shadow: 0px 1px 2px 0px #1018280d;
+}
+
+/* Table Styles */
+.table-container {
+  padding: 0 2rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead tr {
+  border-bottom: 1px solid #eaecf0;
+}
+
+th {
+  padding: 12px 24px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: #667085;
+}
+
+tbody tr {
+  border-bottom: 1px solid  #1a5f7a;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+td {
+  padding: 16px 24px;
+  font-size: 14px;
+  color: #1a5f7a;
+  font-weight: 500;
+}
+
+td .teacher-info span {
+    color: #101828;
+    font-weight: 500;
+}
+
+.teacher-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.more-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #667085;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.empty-state img {
+  width: 320px;
+  margin-bottom: 2rem;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    color: #101828;
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    font-size: 1rem;
+    color: #667085;
+    max-width: 400px;
+}
+
+/* Add Teacher Form Styles */
+.add-teacher-container {
+    border: none;
+    border-radius: 0;
+}
+
+.add-teacher-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #eaecf0;
+}
+
+.back-button {
+    background: none;
+    border: none;
+    font-size: 14px;
+    color: #667085;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    padding: 0;
+}
+
+.add-teacher-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.add-teacher-form-card {
+  padding: 2rem;
+  max-width: 900px;
+}
+
+.form-tabs {
+  display: flex;
+  margin-bottom: 2rem;
+}
+
+.tab-button {
+  padding-bottom: 1rem;
+  margin-right: 2rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #667085;
+  border-bottom: 2px solid transparent;
+}
+
+.tab-button.active {
+  color: #444CE7;
+  border-bottom-color: #444CE7;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #344054;
+}
+
+.form-group input {
+  padding: 10px 14px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font-size: 14px;
+  box-shadow: 0px 1px 2px 0px #1018280d;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.add-another-btn, .submit-btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #d0d5dd;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  background-color: #fff;
+}
+
+.add-another-btn {
+  color: #344054;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.submit-btn {
+  background-color: #444CE7;
+  color: #fff;
+  border-color: #444CE7;
+}
+
+/* Teacher Profile View */
+.teacher-profile-container {
+    border: none;
+    border-radius: 0;
+  
+}
+
+.profile-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #eaecf0;
+}
+
+.profile-header .back-button {
+    margin-bottom: 0;
+}
+
+.profile-card {
+    text-align: center;
+    padding: 3rem 0;
+    border-bottom: 1px solid #eaecf0;
+}
+
+.profile-avatar {
+  display: flex;
+   justify-self: center;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border: 2px solid#1a5f7a;
+}
+
+.profile-card h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1a5f7a;
+    margin: 0 0 4px 0;
+}
+
+.profile-card p {
+    color:solid #667085;
+    margin: 0 0 1.5rem 0;
+}
+
+.profile-actions button {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid #d0d5dd;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    background-color: #fff;
+    color: #344054;
+    margin: 0 8px;
+    transition: background-color 0.3s ease;
+}
+.profile-details {
+    padding: 2rem;
+    text-align: center;
+    border: none;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+
+.profile-details h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #667085;
+}
+
+.profile-details p, .profile-details .info-grid {
+    color: #667085;
+    line-height: 1.6;
+    max-width: 600px;
+}
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+.info-item strong {
+    display: block;
+    color: #101828;
+    margin-bottom: 4px;
+}
+
