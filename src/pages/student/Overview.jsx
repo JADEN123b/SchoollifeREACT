@@ -43,20 +43,23 @@ const studentData = {
   ],
 };
 
-const Dashboard = () => {
+const Overview = () => {
   return (
     <div className="min-h-screen bg-gray-900 p-4 md:p-8 font-sans text-gray-200">
       <div className="max-w-9xl mx-auto">
         <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-            Student Dashboard
-          </h1>
+          <h1 className="text-2xl md:text-3xl font-bold text-white">Welcome back, {studentData.name.split(' ')[0]}!</h1>
           <div className="flex items-center space-x-4">
-            <button className="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors">
-              <FiBell className="text-gray-300" />
+            <button className="p-2 rounded-full bg-gray-800 hover:bg-gray-700">
+              <FiBell className="w-5 h-5" />
             </button>
-            <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-semibold">
-              {studentData.name.charAt(0)}
+            <div className="flex items-center space-x-2">
+              <img 
+                src={studentData.profilePic} 
+                alt="Profile" 
+                className="w-10 h-10 rounded-full object-cover border-2 border-blue-500"
+              />
+              <span className="hidden md:inline text-sm font-medium">{studentData.name}</span>
             </div>
           </div>
         </div>
@@ -314,4 +317,4 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default Overview;

@@ -19,12 +19,12 @@ const Login = () => {
         return;
       }
       
-      // Simple validation - in a real app, you would validate against a backend
       if (username && password) {
         // Set up user data with role
         const userData = {
           username,
-          role: userRole
+          role: userRole,
+          // Add any additional user data here
         };
         
         // Call login function from auth context
@@ -33,13 +33,13 @@ const Login = () => {
         // Redirect based on selected role
         switch(userRole) {
           case 'admin':
-            navigate("/admin");
+            navigate("/admin/dashboard");
             break;
           case 'teacher':
-            navigate("/teacher-dashboard");
+            navigate("/teacher-dashboard/overview");
             break;
           case 'student':
-            navigate("/student-dashboard");
+            navigate("/student-dashboard/overview");
             break;
           default:
             navigate("/");

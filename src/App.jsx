@@ -14,8 +14,25 @@ import Attendance from "./components/Attendance";
 import Reports from "./components/Reports";
 import Finance from "./components/Finance";
 import Exams from "./components/Exams";
-import Settings from "./components/Settings";
 import Events from "./components/Events";
+import TeacherDashboard from "./pages/teacher/TeacherDashboard";
+import ProtectedRoute from "./components/ProtectedRoute";
+import DashboardOverview from "./pages/teacher/DashboardOverview";
+import StudentsList from "./pages/teacher/StudentsList";
+import Student1 from "./pages/teacher/Student1";
+import Assignments from "./pages/teacher/Assignments";
+import TeacherGrades from "./pages/teacher/Grades"; 
+import Messages from "./pages/teacher/Messages";
+import TeacherSettings from "./pages/teacher/Settings";
+import TeacherProfile from "./pages/teacher/TeacherProfile";
+import StudentDashboard from "./StudentDashboard"; 
+import Overview from "./pages/student/Overview";
+import Schedule from "./pages/student/Schedule";
+import Courses from "./pages/student/Courses";
+import StudentGrades from "./pages/student/Grades";
+import StudentEvents from "./pages/student/Events";
+import Clubs from "./pages/student/Clubs";
+import StudentTeachers from "./pages/student/Teachers2";
 
 // Set viewport meta tag for proper scaling
 const setViewport = () => {
@@ -94,13 +111,38 @@ function App() {
           element: <Events />,
         },
         {
-          path: "settings",
-          element: <Settings />,
-        },
-        {
           path: "",
           element: <Navigate to="/admin/dashboard" replace />,
         },
+      ],
+    },
+    {
+      path: "/teacher-dashboard",
+      element: <ProtectedRoute allowedRoles={['teacher']}><TeacherDashboard /></ProtectedRoute>,
+      children: [
+        { index: true, element: <Navigate to="/teacher-dashboard/overview" replace /> },
+        { path: "overview", element: <DashboardOverview /> },
+        { path: "students", element: <StudentsList /> },
+        { path: "students/:id", element: <Student1 /> },
+        { path: "assignments", element: <Assignments /> },
+        { path: "grades", element: <TeacherGrades /> },
+        { path: "messages", element: <Messages /> },
+        { path: "profile", element: <TeacherProfile /> },
+        { path: "settings", element: <TeacherSettings /> },
+      ],
+    },
+    {
+      path: "/student-dashboard",
+      element: <ProtectedRoute allowedRoles={['student']}><StudentDashboard /></ProtectedRoute>,
+      children: [
+        { index: true, element: <Navigate to="/student-dashboard/overview" replace /> },
+        { path: "overview", element: <Overview /> },
+        { path: "schedule", element: <Schedule /> },
+        { path: "courses", element: <Courses /> },
+        { path: "grades", element: <StudentGrades /> },
+        { path: "events", element: <StudentEvents /> },
+        { path: "clubs", element: <Clubs /> },
+        { path: "teachers", element: <StudentTeachers /> },
       ],
     },
     {
