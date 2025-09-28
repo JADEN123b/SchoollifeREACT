@@ -258,7 +258,6 @@ a:hover {
   width: 100%;
   padding: 1rem 0;
   background: rgba(17, 24, 39, 0.95);
-  background-clip: padding-box;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -352,7 +351,7 @@ a:hover {
     top: 0;
     right: -100%;
     width: 80%;
-    max-width: 300px;
+    max-width: 200px;
     height: 100vh;
     background: rgba(17, 24, 39, 0.98);
     flex-direction: column;
@@ -364,10 +363,13 @@ a:hover {
   }
 
   .nav.active {
-    right: 0;
+    left: 0;
+
+
   }
 
   .nav a {
+    color: #2563eb;
     font-size: 1.1rem;
     opacity: 0;
     transform: translateX(20px);
@@ -407,7 +409,6 @@ a:hover {
   right: 0;
   bottom: 0;
   background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.1) 0%, transparent 40%);
-  background-clip: padding-box;
   z-index: 1;
 }
 

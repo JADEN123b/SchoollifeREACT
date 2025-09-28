@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, PieChart, Pie, Cell, ResponsiveContainer, LineChart, Line } from 'recharts';
 
 // --- Dummy Data ---
-// This data will be used to populate the charts. In a real application, you would fetch this from an API.
 const classPerformanceData = [
   { name: 'Math', performance: 85 },
   { name: 'Science', performance: 70 },
@@ -38,10 +37,12 @@ const activityData = [
 const PIE_CHART_COLORS = ['#8884d8', '#82ca9d', '#ffc658'];
 
 // A reusable component for the KPI cards
-const KpiCard = ({ title, value, unit }) => (
-  <div className="bg-gray-800 p-6 rounded-2xl shadow-lg">
-    <p className="text-gray-400">{title}</p>
-    <h2 className="text-3xl font-bold text-blue-400 mt-2">{value} <span className="text-xl font-normal">{unit}</span></h2>
+const KpiCard = ({ title, value, unit, compact }) => (
+  <div className={`bg-gray-800 rounded-xl shadow-lg p-2 md:p-3 ${compact ? 'text-xs md:text-sm' : ''}`}>
+    <p className="text-gray-400 truncate">{title}</p>
+    <h2 className={`${compact ? 'text-base md:text-lg' : 'text-2xl md:text-3xl'} font-bold text-blue-400 mt-1`}>
+      {value} {unit && <span className="text-xs md:text-sm font-normal">{unit}</span>}
+    </h2>
   </div>
 );
 
@@ -58,40 +59,64 @@ const DashboardOverview = () => {
   };
 
   return (
-    <div className="p-8 text-gray-100">
-      {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 mb-8">
-        <KpiCard title="Total Students" value="4545" />
-        <KpiCard title="Active Classes" value="3999" />
-        <KpiCard title="Pending Assignments" value="21590" />
-        <KpiCard title="Unread Messages" value="27" unit="unr." />
-        <KpiCard title="Graded" value="2140" />
+    <div className="p-2 md:p-4 text-gray-100">
+      {/* KPI Cards - Responsive grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 md:gap-3 mb-3">
+        <KpiCard title="Students" value="1,245" compact />
+        <KpiCard title="Classes" value="8" compact />
+        <KpiCard title="Assignments" value="24" compact />
+        <KpiCard title="Messages" value="12" compact />
+        <KpiCard title="Graded" value="89%" compact />
       </div>
 
-      {/* Main Content: Charts & Calendar */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Charts Section */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* Class Performance Chart */}
-          <div className="bg-gray-800 p-6 rounded-2xl shadow-lg">
-            <h3 className="text-xl font-semibold mb-4 text-gray-200">Class Performance by</h3>
-            <ResponsiveContainer width="100%" height={250}>
+      {/* Main Content */}
+      <div className="space-y-3 md:space-y-4">
+        {/* Class Performance Chart */}
+        <div className="bg-gray-800 p-3 md:p-4 rounded-xl shadow">
+          <h3 className="text-sm md:text-base font-semibold mb-2 text-gray-200">Class Performance</h3>
+          <div className="h-48 md:h-56">
+            <ResponsiveContainer width="100%" height="100%">
               <BarChart data={classPerformanceData}>
-                <XAxis dataKey="name" stroke="#6b7280" />
-                <YAxis stroke="#6b7280" />
-                <Tooltip cursor={{ fill: 'rgba(255, 255, 255, 0.1)' }} contentStyle={{ backgroundColor: '#1f2937', border: 'none' }} />
-                <Legend />
-                <Bar dataKey="performance" fill="#8884d8" />
+                <XAxis 
+                  dataKey="name" 
+                  stroke="#6b7280" 
+                  fontSize={window.innerWidth < 768 ? 10 : 12} 
+                  tick={{ fill: '#9ca3af' }}
+                />
+                <YAxis 
+                  stroke="#6b7280" 
+                  fontSize={window.innerWidth < 768 ? 10 : 12} 
+                  width={window.innerWidth < 768 ? 20 : 30}
+                  tick={{ fill: '#9ca3af' }}
+                />
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: '#1f2937', 
+                    border: '1px solid #374151',
+                    borderRadius: '0.5rem',
+                    fontSize: '12px',
+                    padding: '8px 12px'
+                  }} 
+                  cursor={{ fill: 'rgba(255, 255, 255, 0.1)' }}
+                />
+                <Bar 
+                  dataKey="performance" 
+                  fill="#8884d8" 
+                  radius={[4, 4, 0, 0]} 
+                  barSize={window.innerWidth < 768 ? 30 : 40} 
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
+        </div>
 
-          {/* Student Attendance & Average Grade Charts */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Student Attendance Chart */}
-            <div className="bg-gray-800 p-6 rounded-2xl shadow-lg">
-              <h3 className="text-xl font-semibold mb-4 text-gray-200">Student Attendance</h3>
-              <div className="flex justify-center items-center h-48">
+        {/* Charts Row */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+          {/* Student Attendance */}
+          <div className="bg-gray-800 p-3 md:p-4 rounded-xl shadow">
+            <h3 className="text-sm md:text-base font-semibold mb-2 text-gray-200">Attendance</h3>
+            <div className="h-48 md:h-56 flex flex-col md:flex-row items-center">
+              <div className="w-full md:w-1/2 h-32 md:h-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie
@@ -100,101 +125,111 @@ const DashboardOverview = () => {
                       nameKey="name"
                       cx="50%"
                       cy="50%"
-                      outerRadius={80}
-                      fill="#8884d8"
-                      label
+                      outerRadius={window.innerWidth < 768 ? 50 : 60}
+                      labelLine={false}
+                      label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
                     >
                       {studentAttendanceData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={PIE_CHART_COLORS[index % PIE_CHART_COLORS.length]} />
+                        <Cell 
+                          key={`cell-${index}`} 
+                          fill={PIE_CHART_COLORS[index % PIE_CHART_COLORS.length]} 
+                        />
                       ))}
                     </Pie>
-                    <Tooltip contentStyle={{ backgroundColor: '#1f2937', border: 'none' }} />
-                    <Legend />
+                    <Tooltip 
+                      contentStyle={{ 
+                        backgroundColor: '#1f2937', 
+                        border: '1px solid #374151',
+                        borderRadius: '0.5rem',
+                        fontSize: '12px',
+                        padding: '8px 12px'
+                      }} 
+                    />
                   </PieChart>
                 </ResponsiveContainer>
               </div>
+              <div className="w-full md:w-1/2 mt-4 md:mt-0 md:pl-4">
+                <div className="space-y-3">
+                  {studentAttendanceData.map((item, index) => (
+                    <div key={index} className="flex items-center">
+                      <div 
+                        className="w-3 h-3 rounded-full mr-2" 
+                        style={{ backgroundColor: PIE_CHART_COLORS[index] }}
+                      />
+                      <span className="text-xs md:text-sm text-gray-300">
+                        {item.name}: {item.value}%
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
+          </div>
 
-            {/* Average Grades Chart */}
-            <div className="bg-gray-800 p-6 rounded-2xl shadow-lg">
-              <h3 className="text-xl font-semibold mb-4 text-gray-200">Average Grades</h3>
-              <ResponsiveContainer width="100%" height={200}>
+          {/* Average Grades */}
+          <div className="bg-gray-800 p-3 md:p-4 rounded-xl shadow">
+            <h3 className="text-sm md:text-base font-semibold mb-2 text-gray-200">Average Grades</h3>
+            <div className="h-48 md:h-56">
+              <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={averageGradesData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#4b5563" />
-                  <XAxis dataKey="name" stroke="#6b7280" />
-                  <YAxis stroke="#6b7280" />
-                  <Tooltip contentStyle={{ backgroundColor: '#1f2937', border: 'none' }} />
-                  <Line type="monotone" dataKey="grade" stroke="#82ca9d" strokeWidth={2} dot={{ fill: '#82ca9d' }} activeDot={{ r: 8 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+                  <XAxis 
+                    dataKey="name" 
+                    stroke="#6b7280" 
+                    fontSize={window.innerWidth < 768 ? 10 : 11}
+                    tick={{ fill: '#9ca3af' }}
+                  />
+                  <YAxis 
+                    stroke="#6b7280" 
+                    fontSize={window.innerWidth < 768 ? 10 : 11}
+                    width={window.innerWidth < 768 ? 25 : 30}
+                    tick={{ fill: '#9ca3af' }}
+                    domain={[70, 100]}
+                  />
+                  <Tooltip 
+                    contentStyle={{ 
+                      backgroundColor: '#1f2937', 
+                      border: '1px solid #374151',
+                      borderRadius: '0.5rem',
+                      fontSize: '12px',
+                      padding: '8px 12px'
+                    }} 
+                  />
+                  <Line 
+                    type="monotone" 
+                    dataKey="grade" 
+                    stroke="#82ca9d" 
+                    strokeWidth={2}
+                    dot={{ r: 3, fill: '#82ca9d' }}
+                    activeDot={{ r: 5, fill: '#82ca9d' }}
+                  />
                 </LineChart>
               </ResponsiveContainer>
             </div>
           </div>
         </div>
 
-        {/* Calendar, Quick Actions, and Recent Activity */}
-        <div className="lg:col-span-1 space-y-6">
-          <div className="bg-gray-800 p-6 rounded-2xl shadow-lg">
-            <h3 className="text-xl font-semibold mb-4 text-gray-200">Calendar</h3>
-            <div className="grid grid-cols-7 text-center text-gray-400 text-sm">
-              <div className="font-bold">S</div>
-              <div className="font-bold">M</div>
-              <div className="font-bold">T</div>
-              <div className="font-bold">W</div>
-              <div className="font-bold">T</div>
-              <div className="font-bold">F</div>
-              <div className="font-bold">S</div>
-            </div>
-            <div className="grid grid-cols-7 text-center mt-2">
-              {[...Array(30).keys()].map(day => (
-                <div
-                  key={day}
-                  onClick={() => handleDateClick(day + 1)}
-                  className={`py-2 cursor-pointer transition ${selectedDate === day + 1 ? 'bg-blue-600 text-white rounded-full' : 'text-gray-200 hover:bg-gray-700 rounded-full'}`}
-                >
-                  {day + 1}
+        {/* Recent Activity */}
+        <div className="bg-gray-800 p-3 md:p-4 rounded-xl shadow">
+          <h3 className="text-sm md:text-base font-semibold mb-3 text-gray-200">Recent Activity</h3>
+          <div className="space-y-3">
+            {activityData.map((activity, index) => (
+              <div key={index} className="flex items-start space-x-3 p-2 hover:bg-gray-700 rounded-lg transition-colors">
+                <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${
+                  activity.type === 'submission' ? 'bg-blue-500' :
+                  activity.type === 'grade' ? 'bg-green-500' :
+                  activity.type === 'announcement' ? 'bg-yellow-500' : 'bg-purple-500'
+                }`}>
+                  {activity.type === 'submission' ? '📝' :
+                   activity.type === 'grade' ? '📊' :
+                   activity.type === 'announcement' ? '📢' : '✉️'}
                 </div>
-              ))}
-            </div>
-          </div>
-          
-          <div className="bg-gray-800 p-6 rounded-2xl shadow-lg">
-            <h3 className="text-xl font-semibold mb-4 text-gray-200">Quick Actions</h3>
-            <div className="space-y-4">
-              <button onClick={() => handleButtonClick('Create New Assignment')} className="w-full bg-blue-600 text-white py-3 px-4 rounded-xl hover:bg-blue-700 transition">Create New Assignment</button>
-              <button onClick={() => handleButtonClick('Send Message')} className="w-full bg-blue-600 text-white py-3 px-4 rounded-xl hover:bg-blue-700 transition">Send Message</button>
-              <button onClick={() => handleButtonClick('View Gradebook')} className="w-full bg-blue-600 text-white py-3 px-4 rounded-xl hover:bg-blue-700 transition">View Gradebook</button>
-              <button onClick={() => handleButtonClick('Generate Report')} className="w-full bg-blue-600 text-white py-3 px-4 rounded-xl hover:bg-blue-700 transition">Generate Report</button>
-            </div>
-          </div>
-
-          {/* New Recent Activity Component */}
-          <div className="bg-gray-800 p-6 rounded-2xl shadow-lg">
-            <h3 className="text-xl font-semibold mb-4 text-gray-200">Recent Activity</h3>
-            <div className="space-y-4 max-h-64 overflow-y-auto">
-              {activityData.map((activity, index) => (
-                <div key={index} className="flex items-start space-x-4">
-                  <div className="flex-shrink-0">
-                    {/* Activity Icon */}
-                    {activity.type === 'submission' && (
-                      <svg className="w-6 h-6 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4h12V3a1 1 0 10-2 0v1H6V3a1 1 0 10-2 0v1zm-2 5a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V9zm2 10V9h12v10H4z" /></svg>
-                    )}
-                    {activity.type === 'grade' && (
-                      <svg className="w-6 h-6 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 9a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" /></svg>
-                    )}
-                    {activity.type === 'announcement' && (
-                      <svg className="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zM9 11a1 1 0 112 0v1a1 1 0 11-2 0v-1z" /></svg>
-                    )}
-                    {activity.type === 'message' && (
-                      <svg className="w-6 h-6 text-purple-400" fill="currentColor" viewBox="0 0 20 20"><path d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a1 1 0 00-1 1v6a1 1 0 102 0V6a1 1 0 00-1-1zm0 10a1 1 0 100 2 1 1 0 000-2z" /></svg>
-                    )}
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-gray-200">{activity.text}</p>
-                    <p className="text-xs text-gray-500 mt-1">{activity.time}</p>
-                  </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs md:text-sm text-gray-300 truncate">{activity.text}</p>
+                  <p className="text-xs text-gray-500 mt-0.5">{activity.time}</p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

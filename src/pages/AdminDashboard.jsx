@@ -1,162 +1,113 @@
-import React from "react";
-import {
+import React from 'react';
+import { Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { 
   FaUsers,
   FaGraduationCap,
   FaChalkboardTeacher,
   FaBook,
-} from "react-icons/fa";
-import { FiTrendingUp, FiArrowUpRight } from "react-icons/fi";
-import { Routes, Route } from "react-router-dom";
+  FaSearch,
+  FaBell,
+  FaUserCircle,
+  FaHome,
+  FaClipboardCheck,
+  FaFileInvoiceDollar,
+  FaChartLine,
+  FaCog
+} from 'react-icons/fa';
+import { FiMenu, FiX } from 'react-icons/fi';
+import DarkAttendanceChart from '../components/DarkAttendanceChart';
 import "../assets/Styles/DashboardLayout.css";
-import Students from "./components/Students";
 
 const AdminDashboard = () => {
-  // Sample data - replace with actual data from your backend
-  const stats = [
-    {
-      title: "Total Students",
-      value: "1,254",
-      change: "+12.5%",
-      isPositive: true,
-      icon: <FaGraduationCap className="card-icon students" />,
-    },
-    {
-      title: "Total Teachers",
-      value: "86",
-      change: "+5.2%",
-      isPositive: true,
-      icon: <FaChalkboardTeacher className="card-icon teachers" />,
-    },
-    {
-      title: "Active Courses",
-      value: "42",
-      change: "+3.1%",
-      isPositive: true,
-      icon: <FaBook className="card-icon courses" />,
-    },
-    {
-      title: "Attendance Today",
-      value: "92%",
-      change: "-2.1%",
-      isPositive: false,
-      icon: <FaUsers className="card-icon attendance" />,
-    },
+  const [sidebarOpen, setSidebarOpen] = React.useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Navigation items
+  const navItems = [
+    { id: 'dashboard', label: 'Dashboard', icon: <FaHome />, path: '/admin' },
+    { id: 'students', label: 'Students', icon: <FaGraduationCap />, path: '/admin/students' },
+    { id: 'teachers', label: 'Teachers', icon: <FaChalkboardTeacher />, path: '/admin/teachers' },
+    { id: 'classes', label: 'Classes', icon: <FaBook />, path: '/admin/classes' },
+    { id: 'attendance', label: 'Attendance', icon: <FaClipboardCheck />, path: '/admin/attendance' },
+    { id: 'finance', label: 'Finance', icon: <FaFileInvoiceDollar />, path: '/admin/finance' },
+    { id: 'reports', label: 'Reports', icon: <FaChartLine />, path: '/admin/reports' },
+    { id: 'settings', label: 'Settings', icon: <FaCog />, path: '/admin/settings' },
   ];
 
-  const recentActivities = [
-    {
-      id: 1,
-      user: "John Doe",
-      action: "added a new course",
-      time: "5 min ago",
-    },
-    {
-      id: 2,
-      user: "Jane Smith",
-      action: "updated student records",
-      time: "15 min ago",
-    },
-    {
-      id: 3,
-      user: "Mike Johnson",
-      action: "uploaded assignment",
-      time: "1 hour ago",
-    },
-    {
-      id: 4,
-      user: "Sarah Williams",
-      action: "sent a message",
-      time: "2 hours ago",
-    },
-    {
-      id: 5,
-      user: "David Brown",
-      action: "completed a quiz",
-      time: "3 hours ago",
-    },
-  ];
+  // Close sidebar when route changes
+  React.useEffect(() => {
+    if (window.innerWidth < 1024) {
+      setSidebarOpen(false);
+    }
+  }, [location.pathname]);
 
   return (
-    <div className="dashboard-container">
-      <div className="dashboard-header">
-        <h1>Dashboard Overview</h1>
-        <div className="date-picker">
-          <span>Last 7 days</span>
-          <FiArrowUpRight className="text-blue-400" />
-        </div>
-      </div>
+    <div className="admin-dashboard">
+      {/* Mobile menu button */}
+      <button 
+        onClick={() => setSidebarOpen(!sidebarOpen)}
+        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-gray-800 text-white rounded-md shadow-md"
+      >
+        <FiMenu className="text-white" />
+      </button>
 
-      {/* Stats Cards */}
-      <div className="dashboard-cards">
-        {stats.map((stat, index) => (
-          <div className="card" key={index}>
-            <div className="card-header">
-              <h3>{stat.title}</h3>
-              {stat.icon}
+      {/* Sidebar */}
+      <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
+        <div className="sidebar-header">
+          <h2>SchoolLife</h2>
+        </div>
+        <nav>
+          <ul>
+            {navItems.map((item) => (
+              <li 
+                key={item.id}
+                className={`nav-item ${location.pathname === item.path ? 'active' : ''}`}
+                onClick={() => navigate(item.path)}
+              >
+                <span className="nav-icon">{item.icon}</span>
+                <span className="nav-label">{item.label}</span>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+
+      {/* Main content */}
+      <main className="main-content">
+        {/* Top navigation */}
+        <header className="dashboard-header">
+          <div className="header-content">
+            <div className="search-bar">
+              <FaSearch className="search-icon" />
+              <input type="text" placeholder="Search..." />
             </div>
-            <p>{stat.value}</p>
-            <div
-              className={`card-footer ${
-                stat.isPositive ? "positive" : "negative"
-              }`}
-            >
-              <FiTrendingUp className="mr-1" />
-              <span className="font-medium">{stat.change}</span>
-              <span className="text-gray-400 ml-1">vs last week</span>
+            <div className="header-actions">
+              <button className="notification-btn">
+                <FaBell />
+                <span className="notification-badge"></span>
+              </button>
+              <div className="user-info">
+                <span>Welcome, Admin</span>
+                <div className="user-avatar">
+                  <FaUserCircle />
+                </div>
+              </div>
             </div>
           </div>
-        ))}
-      </div>
+        </header>
 
-      {/* Recent Activities */}
-      <div className="dashboard-section">
-        <div className="section-header">
-          <h2>Recent Activities</h2>
-          <button className="btn-text">View All</button>
-        </div>
-        <div className="activities-list">
-          {recentActivities.map((activity) => (
-            <div className="activity-item hover:bg-gray-700 transition-colors" key={activity.id}>
-              <div className="activity-avatar bg-blue-500 text-white">{activity.user.charAt(0)}</div>
-              <div className="activity-details">
-                <p className="text-gray-200">
-                  <strong className="text-white">{activity.user}</strong> {activity.action}
-                </p>
-                <span className="activity-time text-gray-400">{activity.time}</span>
-              </div>
-              <button className="btn-icon hover:bg-gray-600">
-                <FiArrowUpRight className="text-gray-400 hover:text-blue-400" />
-              </button>
+        {/* Page content */}
+        <div className="content-wrapper">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2">
+              <DarkAttendanceChart />
             </div>
-          ))}
+            {/* Add more dashboard widgets here */}
+          </div>
+          <Outlet />
         </div>
-      </div>
-
-      {/* Quick Actions */}
-      <div className="dashboard-section">
-        <div className="section-header">
-          <h2>Quick Actions</h2>
-        </div>
-        <div className="quick-actions grid grid-cols-1 md:grid-cols-3 gap-4">
-          <button className="action-btn bg-blue-600 hover:bg-blue-700 transition-colors">
-            <FaUsers className="action-icon text-blue-200" />
-            <span>Add New User</span>
-          </button>
-          <button className="action-btn bg-green-600 hover:bg-green-700 transition-colors">
-            <FaBook className="action-icon text-green-200" />
-            <span>Create Course</span>
-          </button>
-          <button className="action-btn bg-purple-600 hover:bg-purple-700 transition-colors">
-            <FaCalendarAlt className="action-icon text-purple-200" />
-            <span>Schedule Event</span>
-          </button>
-        </div>
-      </div>
-
-      <Routes>
-        {/* Other routes */}
-        <Route path="students" element={<Students />} />
-      </Routes>
+      </main>
     </div>
   );
 };

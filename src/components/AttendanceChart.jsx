@@ -1,14 +1,13 @@
 import React from "react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Area, AreaChart } from "recharts";
-import { useTheme } from '../context/ThemeContext';
 
 // Custom tooltip component
 const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-white dark:bg-gray-800 p-3 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg">
-        <p className="text-gray-600 dark:text-gray-300">{`${label}`}</p>
-        <p className="text-blue-600 dark:text-blue-400 font-medium">{`${payload[0].value}%`}</p>
+      <div className="bg-gray-900 p-3 border border-gray-700 rounded-lg shadow-lg">
+        <p className="text-gray-300">{`${label}`}</p>
+        <p className="text-indigo-400 font-medium">{`${payload[0].value}%`}</p>
       </div>
     );
   }
@@ -17,7 +16,6 @@ const CustomTooltip = ({ active, payload, label }) => {
 
 // Custom axis tick component
 const CustomizedAxisTick = ({ x, y, payload }) => {
-  const { darkMode } = useTheme();
   return (
     <g transform={`translate(${x},${y})`}>
       <text 
@@ -25,7 +23,7 @@ const CustomizedAxisTick = ({ x, y, payload }) => {
         y={0} 
         dy={16} 
         textAnchor="middle" 
-        fill={darkMode ? "#9CA3AF" : "#6B7280"} 
+        fill="#9CA3AF" 
         fontSize={12}
       >
         {payload.value}
@@ -49,22 +47,42 @@ const data = [
   { month: "Dec", attendance: 99 },
 ];
 
-export default function AttendanceChart() {
-  const { darkMode } = useTheme();
-  
-  const gridColor = darkMode ? '#374151' : '#E5E7EB';
-  const axisColor = darkMode ? '#4B5563' : '#D1D5DB';
-  const textColor = darkMode ? '#9CA3AF' : '#6B7280';
-  const lineColor = darkMode ? '#60A5FA' : '#3B82F6';
-  const dotFill = darkMode ? '#3B82F6' : '#2563EB';
-  const dotStroke = darkMode ? '#1E40AF' : '#1E40AF';
+const AttendanceChartLine = () => {
+  return (
+    <div className="bg-white rounded-xl shadow p-6 mb-8">
+      <h2 className="text-lg font-semibold mb-4">Monthly Attendance (%)</h2>
+      <ResponsiveContainer width="100%" height={240}>
+        <LineChart data={data}>
+          <CartesianGrid strokeDasharray="3 3" />
+          <XAxis dataKey="month" />
+          <YAxis domain={[80, 100]} />
+          <Tooltip />
+          <Line 
+            type="monotone" 
+            dataKey="attendance" 
+            stroke="#2563eb" 
+            strokeWidth={3} 
+            dot={{ r: 4 }} 
+            activeDot={{ r: 6 }}
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+  );
+};
+
+const AttendanceChartArea = () => {
+  const gridColor = '#1F2937';
+  const axisColor = '#374151';
+  const textColor = '#9CA3AF';
+  const lineColor = '#818CF8';
   
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-8 shadow-lg">
-      <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Monthly Attendance (%)</h2>
-      <div className="text-sm text-gray-500 dark:text-gray-400 mb-6">Last 12 months</div>
+    <div className="bg-gray-900 rounded-xl border border-gray-800 p-6 mb-8 shadow-lg">
+      <h2 className="text-lg font-semibold text-white mb-2">Monthly Attendance (%)</h2>
+      <div className="text-sm text-gray-400 mb-6">Last 12 months</div>
       <div className="relative">
-        <div className={`absolute inset-0 rounded-lg ${darkMode ? 'bg-gray-800' : 'bg-white'}`} style={{ zIndex: 0 }} />
+        <div className="absolute inset-0 rounded-lg bg-gray-900" style={{ zIndex: 0 }} />
         <ResponsiveContainer width="100%" height={240}>
           <AreaChart 
             data={data}
@@ -72,8 +90,8 @@ export default function AttendanceChart() {
           >
             <defs>
               <linearGradient id="colorAttendance" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor={darkMode ? '#3b82f6' : '#2563eb'} stopOpacity={0.8}/>
-                <stop offset="95%" stopColor={darkMode ? '#3b82f6' : '#2563eb'} stopOpacity={0.1}/>
+                <stop offset="5%" stopColor="#4F46E5" stopOpacity={0.8}/>
+                <stop offset="95%" stopColor="#4F46E5" stopOpacity={0.1}/>
               </linearGradient>
             </defs>
             <XAxis 
@@ -91,7 +109,7 @@ export default function AttendanceChart() {
             <CartesianGrid 
               vertical={false} 
               strokeDasharray="3 3" 
-              stroke={darkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.06)'}
+              stroke="rgba(255, 255, 255, 0.05)"
             />
             <Tooltip 
               content={<CustomTooltip />}
@@ -107,8 +125,8 @@ export default function AttendanceChart() {
               fill="url(#colorAttendance)"
               activeDot={{ 
                 r: 8, 
-                fill: darkMode ? '#3B82F6' : '#2563EB',
-                stroke: darkMode ? '#93C5FD' : '#60A5FA',
+                fill: '#4F46E5',
+                stroke: '#818CF8',
                 strokeWidth: 2,
               }}
             />
@@ -117,4 +135,63 @@ export default function AttendanceChart() {
       </div>
     </div>
   );
-}
+};
+
+const AttendanceChart = () => {
+  return (
+    <div className="bg-white rounded-xl shadow p-6 mb-8">
+      <h2 className="text-lg font-semibold mb-4">Monthly Attendance (%)</h2>
+      <div className="h-64">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={data}>
+            <CartesianGrid strokeDasharray="3 3" vertical={false} />
+            <XAxis 
+              dataKey="month" 
+              axisLine={false}
+              tickLine={false}
+              tick={{ fill: '#6B7280', fontSize: 12 }}
+            />
+            <YAxis 
+              domain={[85, 100]} 
+              axisLine={false}
+              tickLine={false}
+              tick={{ fill: '#6B7280', fontSize: 12 }}
+              tickFormatter={(value) => `${value}%`}
+            />
+            <Tooltip 
+              contentStyle={{
+                backgroundColor: 'white',
+                border: '1px solid #E5E7EB',
+                borderRadius: '0.5rem',
+                boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)'
+              }}
+              formatter={(value) => [`${value}%`, 'Attendance']}
+              labelFormatter={(label) => `Month: ${label}`}
+            />
+            <Line 
+              type="monotone" 
+              dataKey="attendance" 
+              stroke="#4F46E5" 
+              strokeWidth={2}
+              dot={{
+                fill: '#4F46E5',
+                stroke: '#FFFFFF',
+                strokeWidth: 2,
+                r: 4,
+                strokeDasharray: ''
+              }}
+              activeDot={{
+                fill: '#4F46E5',
+                stroke: '#FFFFFF',
+                strokeWidth: 2,
+                r: 6
+              }}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+  );
+};
+
+export default AttendanceChartLine;

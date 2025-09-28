@@ -121,6 +121,19 @@ const Login = () => {
             <button type="submit" className="login-btn">
               Login
             </button>
+            <div className="register-link">
+              <p>Don't have an account?{' '}
+                <a 
+                  href="/register" 
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('/register');
+                  }}
+                >
+                  Register your school
+                </a>
+              </p>
+            </div>
             <div className="login-as">
               <p className="text-center">Login as:</p>
               <div className=" flex justify-center gap-4 p-3">

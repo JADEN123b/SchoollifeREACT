@@ -35,8 +35,8 @@ const AddTeacherForm = ({ onAdd, onCancel }) => {
   };
 
   return (
-    <div className="add-teacher-container">
-      <div className="add-teacher-header">
+    <div className="add-teacher-containerbg-black bg-gray-800 p-6 rounded-lg shadow-md flex-center border border-gray-700 max-w-3xl mx-auto max-h-3xl ">
+      <div className="add-teacher-header bg-gray-900 p-4 rounded-t-lg mb-4 flex items-center">
         <button className="back-button" onClick={onCancel}>&larr; Teachers</button>
         <h2>Add Teachers</h2>
       </div>
@@ -84,16 +84,16 @@ const AddTeacherForm = ({ onAdd, onCancel }) => {
 
 const TeacherProfile = ({ teacher, onBack }) => {
   return (
-    <div className="teacher-profile-container">
+    <div className="teacher-profile-container bg-black text-purple-500">
       <div className="profile-header">
-        <button className="back-button" onClick={onBack}>&larr; {teacher.name}</button>
+        <button className="back-button text-purple-500" onClick={onBack}>&larr; {teacher.name}</button>
       </div>
-      <div className="profile-card">
+      <div className="profile-card border-blue-500">
         <img src={teacher.avatar} alt={teacher.name} className="profile-avatar" />
         <h2>{teacher.name}</h2>
         <p>{teacher.subject} Teacher</p>
-        <div className="profile-actions">
-          <button><FaEnvelope /></button>
+        <div className="profile-actions blue-500">
+          <button className><FaEnvelope /></button>
           <button><FaPhone /></button>
           <button><FaUser /></button>
         </div>

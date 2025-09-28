@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useTheme } from '../context/ThemeContext';
 import { 
   FiSearch, 
   FiFilter, 
@@ -15,7 +14,6 @@ import {
 } from 'react-icons/fi';
 
 const Reports = () => {
-  const { darkMode } = useTheme();
   const [expandedReport, setExpandedReport] = useState(null);
   const [selectedReport, setSelectedReport] = useState('attendance');
   const [dateRange, setDateRange] = useState({
@@ -107,83 +105,86 @@ const Reports = () => {
   const currentReport = reportData[selectedReport] || reportData.attendance;
 
   return (
-    <div className={`min-h-screen ${darkMode ? 'bg-gray-900 text-white' : 'bg-gray-50 text-gray-800'}`}>
-      <div className="container mx-auto p-4">
-        <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold">Reports</h1>
-          <div className="flex space-x-4">
+    <div className="min-h-screen bg-gray-900 text-gray-200 p-6">
+      <div className="container mx-auto">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+          <h1 className="text-2xl font-bold text-white mb-4 md:mb-0">Reports</h1>
+          <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full md:w-auto">
             <div className="relative">
-              <button className="bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 px-4 py-2 rounded-lg flex items-center">
+              <button className="bg-gray-800 border border-gray-700 px-4 py-2 rounded-lg flex items-center text-gray-300 hover:bg-gray-700 transition-colors w-full sm:w-auto">
                 <FiCalendar className="mr-2" />
                 {new Date(dateRange.start).toLocaleDateString()} - {new Date(dateRange.end).toLocaleDateString()}
                 <FiChevronDown className="ml-2" />
               </button>
-              <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg p-4 z-10 hidden">
+              <div className="absolute right-0 mt-2 w-80 bg-gray-800 border border-gray-700 rounded-lg shadow-lg p-4 z-10 hidden">
                 <div className="grid grid-cols-1 gap-4">
                   <div>
-                    <label className="block text-sm font-medium mb-1 dark:text-gray-300">Start Date</label>
+                    <label className="block text-sm font-medium mb-1 text-gray-300">Start Date</label>
                     <input
                       type="date"
                       name="start"
                       value={dateRange.start}
                       onChange={handleDateChange}
-                      className="w-full p-2 border rounded-md dark:bg-gray-700 dark:border-gray-600"
+                      className="w-full p-2 border border-gray-600 rounded-md bg-gray-700 text-white"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-1 dark:text-gray-300">End Date</label>
+                    <label className="block text-sm font-medium mb-1 text-gray-300">End Date</label>
                     <input
                       type="date"
                       name="end"
                       value={dateRange.end}
                       onChange={handleDateChange}
-                      className="w-full p-2 border rounded-md dark:bg-gray-700 dark:border-gray-600"
+                      className="w-full p-2 border border-gray-600 rounded-md bg-gray-700 text-white"
                     />
                   </div>
-                  <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md">
+                  <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition-colors">
                     Apply Date Range
                   </button>
                 </div>
               </div>
             </div>
-            <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center">
+            <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center justify-center transition-colors">
               <FiDownload className="mr-2" />
               Export
             </button>
-            <button className="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-white px-4 py-2 rounded-lg flex items-center">
+            <button className="bg-gray-700 hover:bg-gray-600 text-gray-200 px-4 py-2 rounded-lg flex items-center justify-center transition-colors">
               <FiPrinter className="mr-2" />
               Print
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
           {reportTypes.map((report) => (
             <div 
               key={report.id}
               onClick={() => toggleReport(report.id)}
               className={`p-4 rounded-lg cursor-pointer transition-all ${
                 selectedReport === report.id 
-                  ? 'bg-blue-100 dark:bg-blue-900 border-2 border-blue-500' 
-                  : 'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:shadow-md'
+                  ? 'bg-blue-900 border-2 border-blue-500' 
+                  : 'bg-gray-800 border border-gray-700 hover:bg-gray-750'
               }`}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
-                  <div className="p-2 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300">
+                  <div className="p-2 rounded-full bg-blue-900 text-blue-300">
                     {report.icon}
                   </div>
                   <div className="ml-3">
-                    <h3 className="font-medium">{report.name}</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">{report.description}</p>
+                    <h3 className="font-medium text-white">{report.name}</h3>
+                    <p className="text-sm text-gray-400">{report.description}</p>
                   </div>
                 </div>
-                {expandedReport === report.id ? <FiChevronUp /> : <FiChevronDown />}
+                {expandedReport === report.id ? 
+                  <FiChevronUp className="text-gray-400" /> : 
+                  <FiChevronDown className="text-gray-400" />
+                }
               </div>
               
               {expandedReport === report.id && (
-                <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-                  <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md text-sm">
+                <div className="mt-4 pt-4 border-t border-gray-700">
+                  <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md text-sm transition-colors">
                     Generate Report
                   </button>
                 </div>
@@ -192,50 +193,51 @@ const Reports = () => {
           ))}
         </div>
 
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
-          <div className="flex justify-between items-center mb-6">
+        <div className="bg-gray-800 rounded-lg shadow-md p-6">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
             <div>
-              <h2 className="text-xl font-bold">{currentReport.title}</h2>
-              <p className="text-gray-500 dark:text-gray-400">{currentReport.description}</p>
+              <h2 className="text-xl font-bold text-white">{currentReport.title}</h2>
+              <p className="text-gray-400">{currentReport.description}</p>
             </div>
-            <div className="flex space-x-2">
+            <div className="flex space-x-2 mt-4 md:mt-0">
               <select 
-                className="border rounded-md px-3 py-2 text-sm bg-white dark:bg-gray-700 dark:border-gray-600"
-                value={selectedReport}
-                onChange={(e) => setSelectedReport(e.target.value)}
+                className="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 p-2"
               >
-                {reportTypes.map((type) => (
-                  <option key={type.id} value={type.id}>
-                    {type.name}
-                  </option>
-                ))}
+                <option>This Month</option>
+                <option>Last Month</option>
+                <option>This Year</option>
+                <option>Custom Range</option>
               </select>
+              <button className="bg-gray-700 hover:bg-gray-600 text-white p-2 rounded-md">
+                <FiFilter />
+              </button>
+              <button className="bg-gray-700 hover:bg-gray-600 text-white p-2 rounded-md">
+                <FiSearch />
+              </button>
             </div>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-              <thead className="bg-gray-50 dark:bg-gray-700">
+            <table className="min-w-full divide-y divide-gray-700">
+              <thead className="bg-gray-750">
                 <tr>
                   {currentReport.columns.map((column, index) => (
                     <th 
-                      key={index}
-                      className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider"
+                      key={index} 
+                      scope="col" 
+                      className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider"
                     >
                       {column}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+              <tbody className="bg-gray-800 divide-y divide-gray-700">
                 {currentReport.rows.map((row, rowIndex) => (
-                  <tr key={rowIndex} className="hover:bg-gray-50 dark:hover:bg-gray-700">
-                    {Object.values(row).map((value, colIndex) => (
-                      <td 
-                        key={colIndex} 
-                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200"
-                      >
-                        {value}
+                  <tr key={rowIndex} className="hover:bg-gray-750">
+                    {Object.values(row).map((cell, cellIndex) => (
+                      <td key={cellIndex} className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                        {cell}
                       </td>
                     ))}
                   </tr>
@@ -245,40 +247,17 @@ const Reports = () => {
           </div>
 
           {currentReport.summary && (
-            <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
-              <h3 className="text-lg font-medium mb-4">Summary</h3>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                {Object.entries(currentReport.summary).map(([key, value]) => (
-                  <div 
-                    key={key}
-                    className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg"
-                  >
-                    <div className="text-sm font-medium text-gray-500 dark:text-gray-400 capitalize">
-                      {key.replace(/([A-Z])/g, ' $1').trim()}
-                    </div>
-                    <div className="mt-1 text-lg font-semibold">
-                      {value}
-                    </div>
-                  </div>
-                ))}
-              </div>
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {Object.entries(currentReport.summary).map(([key, value]) => (
+                <div key={key} className="bg-gray-750 p-4 rounded-lg">
+                  <p className="text-sm text-gray-400 capitalize">
+                    {key.split(/(?=[A-Z])/).join(' ')}
+                  </p>
+                  <p className="text-xl font-semibold text-white">{value}</p>
+                </div>
+              ))}
             </div>
           )}
-
-          <div className="mt-8 flex justify-between items-center">
-            <div className="text-sm text-gray-500 dark:text-gray-400">
-              Report generated on {new Date().toLocaleDateString()} at {new Date().toLocaleTimeString()}
-            </div>
-            <div className="flex space-x-2">
-              <button className="flex items-center text-sm text-blue-600 dark:text-blue-400 hover:underline">
-                <FiDownload className="mr-1" /> Download PDF
-              </button>
-              <span className="text-gray-300 dark:text-gray-600">|</span>
-              <button className="flex items-center text-sm text-blue-600 dark:text-blue-400 hover:underline">
-                <FiPrinter className="mr-1" /> Print
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </div>
