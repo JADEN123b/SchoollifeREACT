@@ -385,51 +385,49 @@ v          }
         </div>
       </section>
 
-      <section id="about" className="py-20 bg-gray-800/50 ">
+      <section id="about" className="py-20 bg-gray-800/50">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row items-center gap-12">
-            <div className="lg:w-1/2">
-              <span className="inline-block px-4 py-1 text-sm font-medium text-green-400 bg-green-900/30 rounded-full mb-4">
-                About Us
-              </span>
-              <h2 className="text-4xl font-bold text-white mb-6">Transforming Education Through Innovation</h2>
-              <p className="text-lg text-gray-300 mb-8">
-                SchoolLife is revolutionizing the way educational institutions operate by providing a comprehensive, 
-                cloud-based platform that connects all aspects of school management in one intuitive interface.
-              </p>
-              
-              <div className="space-y-4 mb-8">
-                {[
-                  'Cloud-based solution accessible from any device, anywhere',
-                  'Intuitive interface designed for users of all technical levels',
-                  'Enterprise-grade security and data protection',
-                  'Continuous updates with the latest educational technology'
-                ].map((item, index) => (
-                  <div key={index} className="flex items-start">
-                    <div className="flex-shrink-0 mt-1">
-                      <div className="flex items-center justify-center h-5 w-5 rounded-full bg-green-900/30 text-green-400">
-                        <FaCheck className="h-3 w-3" />
-                      </div>
+          <div className="max-w-4xl mx-auto text-center">
+            <span className="inline-block px-4 py-1 text-sm font-medium text-green-400 bg-green-900/30 rounded-full mb-4">
+              About Us
+            </span>
+            <h2 className="text-4xl font-bold text-white mb-6">Transforming Education Through Innovation</h2>
+            <p className="text-lg text-gray-300 mb-8 max-w-3xl mx-auto">
+              SchoolLife is revolutionizing the way educational institutions operate by providing a comprehensive, 
+              cloud-based platform that connects all aspects of school management in one intuitive interface.
+            </p>
+            
+            <div className="space-y-4 mb-8 max-w-2xl mx-auto">
+              {[
+                'Cloud-based solution accessible from any device, anywhere',
+                'Intuitive interface designed for users of all technical levels',
+                'Enterprise-grade security and data protection',
+                'Continuous updates with the latest educational technology'
+              ].map((item, index) => (
+                <div key={index} className="flex items-start justify-center">
+                  <div className="flex-shrink-0 mt-1">
+                    <div className="flex items-center justify-center h-5 w-5 rounded-full bg-green-900/30 text-green-400">
+                      <FaCheck className="h-3 w-3" />
                     </div>
-                    <p className="ml-3 text-gray-300">{item}</p>
                   </div>
-                ))}
-              </div>
-              
-              <div className="flex flex-wrap gap-4 mt-8">
-                <button 
-                  onClick={() => scrollToSection('features')}
-                  className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors"
-                >
-                  Learn More
-                </button>
-                <button 
-                  onClick={handleDemo}
-                  className="px-6 py-3 border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-medium rounded-lg transition-colors"
-                >
-                  Watch Demo
-                </button>
-              </div>
+                  <p className="ml-3 text-gray-300 text-left">{item}</p>
+                </div>
+              ))}
+            </div>
+            
+            <div className="flex flex-wrap justify-center gap-4 mt-8">
+              <button 
+                onClick={() => scrollToSection('features')}
+                className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors"
+              >
+                Learn More
+              </button>
+              <button 
+                onClick={handleDemo}
+                className="px-6 py-3 border-2 border-blue-600 text-blue-400 hover:bg-blue-900/30 font-medium rounded-lg transition-colors"
+              >
+                Watch Demo
+              </button>
             </div>
           </div>
         </div>
@@ -646,7 +644,7 @@ v          }
             type="email"
             name="newsletterEmail"
             placeholder="Enter your email"
-            className="flex-1 px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="flex-1 px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
             required
           />
           <button 
